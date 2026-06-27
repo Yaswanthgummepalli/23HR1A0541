@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { fetchNotifications } from "../api/notifications"
 import {Log} from '../middleware/logger'
-export function useNotifications() {
+export function useNotifications(page,filter) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [notifications, setNotifications] = useState([]);
@@ -9,12 +9,16 @@ export function useNotifications() {
   const [totalPages, setTotalPages] = useState(1);
   useEffect(() => {
     const load = async () => {
+      setLoading(true);
+      setError("");
       try{
          await Log("frontend","info","hook","Loading notifications");
-      const data = await fetchNotifications();
+      const data = await fetchNotifications(page,10,filter==="All"?"":filter);
       setNotifications(data.notifications ?? []);
       setTotal(data.total ?? data.notifications?.length ?? 0);
-      setTotalPages(data.totalPages ?? 1);
+      const totalItems = data.total ?? data.notifications?.length ?? 0;
+      setTotalPages(Math.ceil(totalItems / 10));
+     
       }
       catch(err)
       {
@@ -28,7 +32,7 @@ export function useNotifications() {
     };
 
     load();
-  }, []);
+  }, [page,filter]);
 
 
   return { notifications, total, totalPages, loading, error};

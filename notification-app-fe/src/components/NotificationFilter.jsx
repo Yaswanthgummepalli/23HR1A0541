@@ -8,10 +8,11 @@ export function NotificationFilter({ value, onChange }) {
       value={value}
       exclusive
       size="small"
+      onChange={(_,newValue)=>{newValue}}
       sx={{ flexWrap: "wrap", gap: 0.5 }}
     >
       {filters.map((type) => (
-        <ToggleButton value={type} sx={{ textTransform: "none", px: 2 }}>
+        <ToggleButton value={type} value={type} sx={{ textTransform: "none", px: 2 }}>
           {type}
         </ToggleButton>
       ))}
